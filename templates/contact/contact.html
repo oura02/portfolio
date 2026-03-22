@@ -1,0 +1,125 @@
+<!-- templates/contact/contact.html -->
+{% extends 'base.html' %}
+{% block title %}Contact — OURA KONAN ROMEO{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<section style="background: linear-gradient(135deg, #0D2B55, #1A6FA8); padding: 4rem 0;">
+    <div class="container text-center">
+        <h1 style="color: white; font-weight: 800; font-size: 2.5rem;">
+            Me <span style="color: var(--gold);">Contacter</span>
+        </h1>
+        <p style="color: rgba(255,255,255,0.8);">
+            Un projet Django ? Une mission freelance ? Écrivez-moi !
+        </p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+
+            <!-- INFOS -->
+            <div class="col-lg-4">
+                <div class="card p-4 mb-4">
+                    <h5 class="fw-bold mb-4" style="color: var(--navy);">Informations</h5>
+                    <div class="d-flex align-items-center mb-3">
+                        <div style="width: 45px; height: 45px; background: var(--navy); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                            <i class="fas fa-envelope text-white"></i>
+                        </div>
+                        <div>
+                            <p class="fw-bold mb-0 small">Email</p>
+                            <p class="text-muted mb-0 small">romeokonanoura@yahoo.fr</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <div style="width: 45px; height: 45px; background: var(--navy); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                            <i class="fas fa-phone text-white"></i>
+                        </div>
+                        <div>
+                            <p class="fw-bold mb-0 small">Téléphone</p>
+                            <p class="text-muted mb-0 small">+225 01 71 03 31 87</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <div style="width: 45px; height: 45px; background: var(--navy); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                            <i class="fas fa-map-marker-alt text-white"></i>
+                        </div>
+                        <div>
+                            <p class="fw-bold mb-0 small">Localisation</p>
+                            <p class="text-muted mb-0 small">Abidjan, Côte d'Ivoire </p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="https://github.com/oura02" target="_blank"
+                           class="btn btn-navy btn-sm px-3">
+                            <i class="fab fa-github me-1"></i> GitHub
+                        </a>
+                        <a href="https://linkedin.com/in/romeo-konan-oura-0aa31086" target="_blank"
+                           class="btn btn-navy btn-sm px-3">
+                            <i class="fab fa-linkedin me-1"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card p-4 text-center" style="background: linear-gradient(135deg, #0D2B55, #1A6FA8);">
+                    <span class="djangocon-badge mb-2 d-inline-block">DjangoCon Europe 2026</span>
+                    <p class="text-white small mt-2 mb-0">
+                        Volontaire à Athènes, Grèce<br>15 – 19 avril 2026
+                    </p>
+                </div>
+            </div>
+
+            <!-- FORMULAIRE -->
+            <div class="col-lg-7">
+                <div class="card p-4">
+                    <h5 class="fw-bold mb-4" style="color: var(--navy);">
+                        <i class="fas fa-paper-plane me-2" style="color: var(--gold);"></i>
+                        Envoyez un message
+                    </h5>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Votre nom</label>
+                                {{ form.nom }}
+                                {% if form.nom.errors %}
+                                <div class="text-danger small">{{ form.nom.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Email</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                <div class="text-danger small">{{ form.email.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small">Sujet</label>
+                                {{ form.sujet }}
+                                {% if form.sujet.errors %}
+                                <div class="text-danger small">{{ form.sujet.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small">Message</label>
+                                {{ form.message }}
+                                {% if form.message.errors %}
+                                <div class="text-danger small">{{ form.message.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-gold btn-lg w-100 py-3">
+                                    <i class="fas fa-paper-plane me-2"></i> Envoyer le message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

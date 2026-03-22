@@ -1,0 +1,152 @@
+{% load static %}
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OURA KONAN ROMEO — Développeur Django{% endblock %}</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0D2B55;
+            --gold: #C9A84C;
+            --accent: #1A6FA8;
+            --light: #F4F6F8;
+        }
+        * { font-family: 'Inter', sans-serif; }
+        body { background-color: #FAFAFA; }
+
+        /* NAVBAR */
+        .navbar { background: var(--navy) !important; padding: 1rem 0; }
+        .navbar-brand { color: var(--gold) !important; font-weight: 800; font-size: 1.3rem; }
+        .nav-link { color: rgba(255,255,255,0.85) !important; font-weight: 500; margin: 0 0.3rem; transition: color 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+        .nav-link.active { border-bottom: 2px solid var(--gold); }
+
+        /* BUTTONS */
+        .btn-gold { background: var(--gold); color: white; border: none; font-weight: 600; }
+        .btn-gold:hover { background: #B8963E; color: white; }
+        .btn-navy { background: var(--navy); color: white; border: none; font-weight: 600; }
+        .btn-navy:hover { background: #0A2244; color: white; }
+
+        /* CARDS */
+        .card { border: none; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+        .card-header-navy { background: var(--navy); color: white; border-radius: 12px 12px 0 0 !important; }
+
+        /* SECTION TITLES */
+        .section-title { font-size: 2rem; font-weight: 800; color: var(--navy); }
+        .section-title span { color: var(--gold); }
+        .section-divider { width: 60px; height: 4px; background: var(--gold); border-radius: 2px; margin: 0.5rem auto 2rem; }
+
+        /* BADGE */
+        .badge-tech { background: var(--light); color: var(--navy); border: 1px solid #DEE2E6; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 20px; }
+
+        /* SKILL BAR */
+        .skill-bar { height: 8px; border-radius: 4px; background: #E9ECEF; }
+        .skill-fill { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--navy), var(--accent)); transition: width 1s ease; }
+
+        /* FOOTER */
+        footer { background: var(--navy); color: rgba(255,255,255,0.8); padding: 2rem 0; }
+        footer a { color: var(--gold); text-decoration: none; }
+
+        /* DJANGOCON BADGE */
+        .djangocon-badge { background: linear-gradient(135deg, var(--gold), #E8B860); color: white; padding: 0.5rem 1.2rem; border-radius: 25px; font-weight: 700; font-size: 0.85rem; display: inline-block; }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'core:accueil' %}">
+            &lt;OURA/&gt;
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'core' and request.resolver_match.url_name == 'accueil' %}active{% endif %}"
+                       href="{% url 'core:accueil' %}">
+                        <i class="fas fa-home me-1"></i> Accueil
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'projets' %}active{% endif %}"
+                       href="{% url 'projets:liste' %}">
+                        <i class="fas fa-code me-1"></i> Projets
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'cv' %}active{% endif %}"
+                       href="{% url 'core:cv' %}">
+                        <i class="fas fa-user me-1"></i> CV
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.namespace == 'contact' %}active{% endif %}"
+                       href="{% url 'contact:contact' %}">
+                        <i class="fas fa-envelope me-1"></i> Contact
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- MESSAGES FLASH -->
+{% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- CONTENT -->
+{% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer class="mt-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-4">
+                <h5 style="color: var(--gold); font-weight: 800;">&lt;OURA/&gt;</h5>
+                <p class="mb-0 small">Développeur Django Freelance</p>
+                <p class="small">Abidjan, Côte d'Ivoire </p>
+            </div>
+            <div class="col-md-4 text-center">
+                <span class="djangocon-badge">
+                    🌍 DjangoCon Europe 2026 — Volontaire
+                </span>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="https://github.com/oura02" class="me-3 fs-5"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/romeo-konan-oura-0aa31086" class="me-3 fs-5"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:romeokonanoura@yahoo.fr" class="fs-5"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.2);">
+        <p class="text-center small mb-0">© 2026 OURA KONAN ROMEO — Tous droits réservés</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

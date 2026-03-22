@@ -1,0 +1,298 @@
+<!-- templates/core/cv.html -->
+{% extends 'base.html' %}
+{% block title %}CV — OURA KONAN ROMEO{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<section style="background: linear-gradient(135deg, #0D2B55, #1A6FA8); padding: 4rem 0;">
+    <div class="container text-center">
+        <h1 style="color: white; font-weight: 800; font-size: 2.5rem;">
+            Mon <span style="color: var(--gold);">CV</span>
+        </h1>
+        <p style="color: rgba(255,255,255,0.8);">Ingénieur Génie Logiciel — Développeur Python/Django</p>
+        <span class="djangocon-badge mt-2 d-inline-block">
+            🌍 Volontaire DjangoCon Europe 2026 — Athènes, Grèce
+        </span>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- COLONNE GAUCHE -->
+            <div class="col-lg-4">
+
+                <!-- PROFIL -->
+                <div class="card p-4 mb-4 text-center">
+                    {% load static %}
+                <img src="{% static 'images/photo.jpg' %}"
+                     alt="OURA KONAN ROMEO"
+                     style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--gold); margin: 0 auto 1rem; display: block;">
+                    <h4 class="fw-bold" style="color: var(--navy);">OURA KONAN ROMEO</h4>
+                    <p class="text-muted small">Développeur Django Freelance</p>
+                    <hr>
+                    <div class="text-start small">
+                        <p><i class="fas fa-map-marker-alt me-2" style="color: var(--gold);"></i> Abidjan, Côte d'Ivoire</p>
+                        <p><i class="fas fa-envelope me-2" style="color: var(--gold);"></i> romeokonanoura@yahoo.fr</p>
+                        <p><i class="fas fa-phone me-2" style="color: var(--gold);"></i> +225 01 71 03 31 87</p>
+                        <p><i class="fab fa-github me-2" style="color: var(--gold);"></i> github.com/oura02</p>
+                        <p><i class="fab fa-linkedin me-2" style="color: var(--gold);"></i><a href="https://www.linkedin.com/in/romeo-konan-oura-0aa31086" target="_blank" style="color: var(--navy); text-decoration: none;">linkedin.com/in/romeo-konan-oura</a>
+                        </p>
+                    </div>
+                </div>
+
+               <!-- FORMATION -->
+<div class="card p-4 mb-4">
+    <h5 class="fw-bold mb-3" style="color: var(--navy);">
+        <i class="fas fa-graduation-cap me-2" style="color: var(--gold);"></i> Formation
+    </h5>
+
+    <div class="mb-3">
+        <h6 class="fw-bold mb-0">Master Génie Logiciel</h6>
+        <p class="text-muted small mb-0">SUP'INTER — Abidjan</p>
+        <span class="badge" style="background: #E8F0FE; color: #1A6FA8;">2018</span>
+    </div>
+
+    <div class="mb-3">
+        <h6 class="fw-bold mb-0">Master 1 Génie Logiciel</h6>
+        <p class="text-muted small mb-0">SUP'INTER — Abidjan</p>
+        <span class="badge" style="background: #E8F0FE; color: #1A6FA8;">2017</span>
+    </div>
+
+    <div class="mb-3">
+        <h6 class="fw-bold mb-0">Licence Informatique</h6>
+        <p class="text-muted small mb-0">SUP'INTER — Abidjan</p>
+        <span class="badge" style="background: #E8F0FE; color: #1A6FA8;">2015</span>
+    </div>
+
+    <div class="mb-3">
+        <h6 class="fw-bold mb-0">DUT Informatique</h6>
+        <p class="text-muted small mb-0">ISTCI — Abidjan</p>
+        <span class="badge" style="background: #E8F0FE; color: #1A6FA8;">2012</span>
+    </div>
+
+    <div class="mb-3">
+        <h6 class="fw-bold mb-0">Baccalauréat Série C</h6>
+        <p class="text-muted small mb-0">Côte d'Ivoire</p>
+        <span class="badge" style="background: #E8F0FE; color: #1A6FA8;">2008 – 2009</span>
+    </div>
+
+</div>
+
+                <!-- LANGUES -->
+                <div class="card p-4 mb-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--navy);">
+                        <i class="fas fa-language me-2" style="color: var(--gold);"></i> Langues
+                    </h5>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small fw-bold">🇫🇷 Français</span>
+                            <span class="small text-muted">C1 — Avancé</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="90" style="width: 0;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small fw-bold">🇬🇧 Anglais</span>
+                            <span class="small text-muted">B1 — Intermédiaire</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="50" style="width: 0;"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- COLONNE DROITE -->
+            <div class="col-lg-8">
+
+                <!-- PROFIL PRO -->
+                <div class="card p-4 mb-4">
+                    <h5 class="fw-bold mb-3" style="color: var(--navy);">
+                        <i class="fas fa-user me-2" style="color: var(--gold);"></i> Profil Professionnel
+                    </h5>
+                    <p class="text-muted">
+                        Ingénieur en Génie Logiciel avec plus de 5 ans d'expérience dans le développement
+                        d'applications web robustes et scalables. Spécialisé en Python/Django et REST API,
+                        j'interviens sur l'ensemble du cycle de développement. Freelance actif,
+                        formateur et volontaire DjangoCon Europe 2026.
+                    </p>
+                </div>
+
+               <!-- EXPERIENCES -->
+<div class="card p-4 mb-4">
+    <h5 class="fw-bold mb-4" style="color: var(--navy);">
+        <i class="fas fa-briefcase me-2" style="color: var(--gold);"></i> Expériences Professionnelles
+    </h5>
+
+    <div class="d-flex mb-4">
+        <div style="width: 12px; min-width: 12px; height: 12px; background: var(--gold); border-radius: 50%; margin-top: 6px; margin-right: 16px;"></div>
+        <div>
+            <h6 class="fw-bold mb-0" style="color: var(--navy);">Développeur Python/Django Senior</h6>
+            <p class="text-muted small mb-1">RKOSOFT — Abidjan | 2020 – 2024</p>
+            <p class="small text-muted">Développement d'applications web métier, APIs REST, CI/CD avec Docker et GitHub Actions, optimisation PostgreSQL.</p>
+        </div>
+    </div>
+
+    <div class="d-flex mb-4">
+        <div style="width: 12px; min-width: 12px; height: 12px; background: var(--gold); border-radius: 50%; margin-top: 6px; margin-right: 16px;"></div>
+        <div>
+            <h6 class="fw-bold mb-0" style="color: var(--navy);">Développeur d'Applications Web</h6>
+            <p class="text-muted small mb-1">Ascend Technology Sarl — Abidjan | 2020 – 2022</p>
+            <p class="small text-muted">Développement d'applications web, conception et intégration de solutions informatiques pour clients.</p>
+        </div>
+    </div>
+
+    <div class="d-flex mb-4">
+        <div style="width: 12px; min-width: 12px; height: 12px; background: var(--gold); border-radius: 50%; margin-top: 6px; margin-right: 16px;"></div>
+        <div>
+            <h6 class="fw-bold mb-0" style="color: var(--navy);">Développeur Freelance — Python/Django</h6>
+            <p class="text-muted small mb-1">Indépendant — Abidjan | 2020 – Présent</p>
+            <p class="small text-muted">Systèmes RH, ERP, plateformes e-commerce, authentification JWT, intégration de paiements.</p>
+        </div>
+    </div>
+
+    <div class="d-flex mb-4">
+        <div style="width: 12px; min-width: 12px; height: 12px; background: var(--gold); border-radius: 50%; margin-top: 6px; margin-right: 16px;"></div>
+        <div>
+            <h6 class="fw-bold mb-0" style="color: var(--navy);">Enseignant PHP & MySQL</h6>
+            <p class="text-muted small mb-1">ISNT — Abidjan Plateau | 2020 – Présent</p>
+            <p class="small text-muted">Enseignement PHP, MySQL et projets informatiques dans une grande école d'ingénierie.</p>
+        </div>
+    </div>
+
+    <div class="d-flex mb-4">
+        <div style="width: 12px; min-width: 12px; height: 12px; background: var(--gold); border-radius: 50%; margin-top: 6px; margin-right: 16px;"></div>
+        <div>
+            <h6 class="fw-bold mb-0" style="color: var(--navy);">Encadreur Projets Informatiques</h6>
+            <p class="text-muted small mb-1">GEIGE — Abidjan | 2020 – Présent</p>
+            <p class="small text-muted">Encadrement et suivi de projets informatiques d'étudiants en fin de cycle.</p>
+        </div>
+    </div>
+
+    <div class="d-flex mb-4">
+        <div style="width: 12px; min-width: 12px; height: 12px; background: var(--gold); border-radius: 50%; margin-top: 6px; margin-right: 16px;"></div>
+        <div>
+            <h6 class="fw-bold mb-0" style="color: var(--navy);">Enseignant Python & Django</h6>
+            <p class="text-muted small mb-1">IPMD — Abidjan | 2020 – Présent</p>
+            <p class="small text-muted">Enseignement Python, Django et développement web backend à des étudiants en développement logiciel.</p>
+        </div>
+    </div>
+
+    <div class="d-flex mb-4">
+        <div style="width: 12px; min-width: 12px; height: 12px; background: var(--color, #C9A84C); border-radius: 50%; margin-top: 6px; margin-right: 16px; background: #1A6FA8;"></div>
+        <div>
+            <h6 class="fw-bold mb-0" style="color: var(--navy);">Stage — Développeur d'Applications Web</h6>
+            <p class="text-muted small mb-1">Ascend Technology Sarl — Abidjan | 2018</p>
+            <p class="small text-muted">Stage de fin d'études en développement d'applications web.</p>
+        </div>
+    </div>
+
+</div>
+
+                <!-- COMPETENCES -->
+                <div class="card p-4 mb-4">
+                    <h5 class="fw-bold mb-4" style="color: var(--navy);">
+                        <i class="fas fa-code me-2" style="color: var(--gold);"></i> Compétences Techniques
+                    </h5>
+
+                    <h6 class="text-muted mb-3">Backend</h6>
+                    {% if competences_backend %}
+                        {% for comp in competences_backend %}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="small fw-bold">{{ comp.nom }}</span>
+                                <span class="small text-muted">{{ comp.niveau }}%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="{{ comp.niveau }}" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="small fw-bold">Python / Django</span>
+                                <span class="small text-muted">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="95" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="small fw-bold">Django REST Framework</span>
+                                <span class="small text-muted">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="95" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="small fw-bold">JWT Authentication</span>
+                                <span class="small text-muted">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="90" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="small fw-bold">PostgreSQL</span>
+                                <span class="small text-muted">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="85" style="width: 0;"></div>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if competences_database %}
+                    <h6 class="text-muted mb-3 mt-3">Base de données</h6>
+                        {% for comp in competences_database %}
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="small fw-bold">{{ comp.nom }}</span>
+                                <span class="small text-muted">{{ comp.niveau }}%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-fill" data-width="{{ comp.niveau }}" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <h6 class="text-muted mb-3 mt-3">DevOps & Outils</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge-tech">Docker</span>
+                        <span class="badge-tech">Git / GitHub</span>
+                        <span class="badge-tech">Linux</span>
+                        <span class="badge-tech">CI/CD</span>
+                        <span class="badge-tech">Bootstrap</span>
+                        <span class="badge-tech">HTML/CSS</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fills = document.querySelectorAll('.skill-fill');
+    fills.forEach(fill => {
+        const width = fill.getAttribute('data-width');
+        setTimeout(() => { fill.style.width = width + '%'; }, 300);
+    });
+});
+</script>
+{% endblock %}

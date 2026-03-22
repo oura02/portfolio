@@ -1,0 +1,92 @@
+<!-- templates/projets/liste.html -->
+{% extends 'base.html' %}
+{% block title %}Mes Projets — OURA KONAN ROMEO{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+<section style="background: linear-gradient(135deg, #0D2B55, #1A6FA8); padding: 4rem 0;">
+    <div class="container text-center">
+        <h1 style="color: white; font-weight: 800; font-size: 2.5rem;">
+            Mes <span style="color: var(--gold);">Projets</span>
+        </h1>
+        <p style="color: rgba(255,255,255,0.8);">
+            Découvrez mes réalisations Django, API REST et applications web
+        </p>
+    </div>
+</section>
+
+<!-- FILTRES -->
+<section class="py-4 bg-white border-bottom">
+    <div class="container">
+        <div class="d-flex gap-2 flex-wrap justify-content-center">
+            <a href="{% url 'projets:liste' %}"
+               class="btn {% if not categorie_active %}btn-navy{% else %}btn-outline-secondary{% endif %} btn-sm px-4">
+                Tous
+            </a>
+            {% for code, label in categories %}
+            <a href="?categorie={{ code }}"
+               class="btn {% if categorie_active == code %}btn-navy{% else %}btn-outline-secondary{% endif %} btn-sm px-4">
+                {{ label }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- LISTE PROJETS -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for projet in projets %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div style="height: 200px; background: linear-gradient(135deg, #0D2B55, #1A6FA8); display: flex; align-items: center; justify-content: center; border-radius: 12px 12px 0 0;">
+                        <i class="fas fa-code" style="font-size: 4rem; color: rgba(255,255,255,0.3);"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold" style="color: var(--navy);">{{ projet.titre }}</h5>
+                            {% if projet.en_vedette %}
+                            <span class="badge bg-warning text-dark">⭐</span>
+                            {% endif %}
+                        </div>
+                        <span class="badge mb-2" style="background: #E8F0FE; color: #1A6FA8;">
+                            {{ projet.get_categorie_display }}
+                        </span>
+                        <p class="text-muted small">{{ projet.description_courte }}</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            {% for tech in projet.technologies.all %}
+                            <span class="badge" style="background: #E8F0FE; color: #1A6FA8; font-size: 0.7rem;">
+                                {{ tech.nom }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <div class="d-flex gap-2">
+                            {% if projet.url_github %}
+                            <a href="{{ projet.url_github }}" target="_blank"
+                               class="btn btn-navy btn-sm flex-fill">
+                                <i class="fab fa-github me-1"></i> GitHub
+                            </a>
+                            {% endif %}
+                            <a href="{% url 'projets:detail' projet.pk %}"
+                               class="btn btn-outline-secondary btn-sm flex-fill">
+                                Détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-code" style="font-size: 4rem; color: #DEE2E6;"></i>
+                <h4 class="mt-3 text-muted">Aucun projet trouvé</h4>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

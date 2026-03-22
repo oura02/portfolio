@@ -1,0 +1,206 @@
+<!-- templates/core/accueil.html -->
+{% extends 'base.html' %}
+{% block title %}OURA KONAN ROMEO — Développeur Django Freelance{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section style="background: linear-gradient(135deg, #0D2B55 0%, #1A6FA8 100%); min-height: 90vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="djangocon-badge mb-3 d-inline-block">
+                    🌍 Volontaire DjangoCon Europe 2026 — Athènes, Grèce
+                </span>
+                <h1 style="font-size: 3.5rem; font-weight: 800; color: white; line-height: 1.2;">
+                    Bonjour, je suis<br>
+                    <span style="color: var(--gold);">OURA KONAN ROMEO</span>
+                </h1>
+                <h2 style="font-size: 1.5rem; color: rgba(255,255,255,0.8); font-weight: 400; margin: 1rem 0;">
+                    Développeur <strong style="color: var(--gold);">Python / Django</strong> Freelance
+                    <br>& Formateur en Développement Logiciel
+                </h2>
+                <p style="color: rgba(255,255,255,0.7); font-size: 1.1rem; max-width: 550px;">
+                    +5 ans d'expérience dans le développement d'APIs REST,
+                    d'applications web et de solutions métier sur mesure.
+                    Basé à <strong style="color: white;">Abidjan, Côte d'Ivoire </strong>
+                </p>
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+                    <a href="{% url 'projets:liste' %}" class="btn btn-gold btn-lg px-4 py-3">
+                        <i class="fas fa-code me-2"></i> Voir mes projets
+                    </a>
+                    <a href="{% url 'contact:contact' %}" class="btn btn-outline-light btn-lg px-4 py-3">
+                        <i class="fas fa-envelope me-2"></i> Me contacter
+                    </a>
+                    <a href="https://github.com/oura02" target="_blank" class="btn btn-outline-light btn-lg px-4 py-3">
+                        <i class="fab fa-github me-2"></i> GitHub
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center mt-5 mt-lg-0">
+                <div style="background: rgba(255,255,255,0.1); border-radius: 20px; padding: 2rem; backdrop-filter: blur(10px);">
+                    {% load static %}
+                    <img src="{% static 'images/photo.jpg' %}"
+                         alt="OURA KONAN ROMEO"
+                         style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--gold); margin-bottom: 1rem;">
+                    <div class="row text-center g-3">
+                        <div class="col-6">
+                            <div style="background: rgba(255,255,255,0.15); border-radius: 12px; padding: 1rem;">
+                                <div style="font-size: 2rem; font-weight: 800; color: var(--gold);">5+</div>
+                                <div style="color: white; font-size: 0.85rem;">Années d'exp.</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div style="background: rgba(255,255,255,0.15); border-radius: 12px; padding: 1rem;">
+                                <div style="font-size: 2rem; font-weight: 800; color: var(--gold);">4</div>
+                                <div style="color: white; font-size: 0.85rem;">Projets GitHub</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div style="background: rgba(255,255,255,0.15); border-radius: 12px; padding: 1rem;">
+                                <div style="font-size: 2rem; font-weight: 800; color: var(--gold);">Master</div>
+                                <div style="color: white; font-size: 0.85rem;">Génie Logiciel</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div style="background: rgba(255,255,255,0.15); border-radius: 12px; padding: 1rem;">
+                                <div style="font-size: 2rem; font-weight: 800; color: var(--gold);">🌍</div>
+                                <div style="color: white; font-size: 0.85rem;">DjangoCon 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section class="py-4" style="background: white; border-bottom: 1px solid #E9ECEF;">
+    <div class="container">
+        <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap">
+            <span class="badge-tech">Python</span>
+            <span class="badge-tech">Django</span>
+            <span class="badge-tech">DRF</span>
+            <span class="badge-tech">PostgreSQL</span>
+            <span class="badge-tech">Docker</span>
+            <span class="badge-tech">Git</span>
+            <span class="badge-tech">Bootstrap</span>
+            <span class="badge-tech">Linux</span>
+        </div>
+    </div>
+</section>
+
+<!-- PROJETS EN VEDETTE -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Mes <span>Projets</span></h2>
+            <div class="section-divider"></div>
+            <p class="text-muted">Découvrez mes réalisations Django & API REST</p>
+        </div>
+        <div class="row g-4">
+            {% for projet in projets_vedette %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100">
+                    <div class="card-header-navy p-3">
+                        <h6 class="mb-0 fw-bold">{{ projet.titre }}</h6>
+                        <span class="badge bg-warning text-dark mt-1">{{ projet.get_categorie_display }}</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted small">{{ projet.description_courte }}</p>
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            {% for tech in projet.technologies.all %}
+                            <span class="badge" style="background: #E8F0FE; color: #1A6FA8; font-size: 0.7rem;">{{ tech.nom }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <div class="d-flex gap-2">
+                            {% if projet.url_github %}
+                            <a href="{{ projet.url_github }}" target="_blank" class="btn btn-navy btn-sm flex-fill">
+                                <i class="fab fa-github me-1"></i> GitHub
+                            </a>
+                            {% endif %}
+                            <a href="{% url 'projets:detail' projet.pk %}" class="btn btn-outline-secondary btn-sm flex-fill">
+                                Détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted">
+                <p>Ajoutez vos projets depuis l'interface admin.</p>
+                <a href="/admin/" class="btn btn-navy">Aller à l'admin</a>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'projets:liste' %}" class="btn btn-gold btn-lg px-5">
+                Voir tous les projets <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="py-5" style="background: var(--light);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Mes <span>Services</span></h2>
+            <div class="section-divider"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔧</div>
+                    <h5 class="fw-bold" style="color: var(--navy);">Développement Django API</h5>
+                    <p class="text-muted">Conception et développement d'APIs REST robustes avec Django REST Framework et JWT.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📱</div>
+                    <h5 class="fw-bold" style="color: var(--navy);">Applications Web Full Stack</h5>
+                    <p class="text-muted">Développement d'applications complètes de A à Z avec déploiement inclus.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center p-4">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎓</div>
+                    <h5 class="fw-bold" style="color: var(--navy);">Formation & Enseignement</h5>
+                    <p class="text-muted">Cours Django, Python et développement web pour étudiants BTS et Licence.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 text-center" style="background: linear-gradient(135deg, #0D2B55, #1A6FA8);">
+    <div class="container">
+        <h2 style="color: white; font-weight: 800; font-size: 2.5rem;">Travaillons ensemble !</h2>
+        <p style="color: rgba(255,255,255,0.8); font-size: 1.1rem; max-width: 500px; margin: 1rem auto;">
+            Vous avez un projet Django ? Je suis disponible pour des missions freelance.
+        </p>
+        <a href="{% url 'contact:contact' %}" class="btn btn-gold btn-lg px-5 py-3 mt-2">
+            <i class="fas fa-paper-plane me-2"></i> Démarrer un projet
+        </a>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Animation des barres de compétences
+document.addEventListener('DOMContentLoaded', function() {
+    const fills = document.querySelectorAll('.skill-fill');
+    fills.forEach(fill => {
+        const width = fill.getAttribute('data-width');
+        setTimeout(() => { fill.style.width = width + '%'; }, 300);
+    });
+});
+</script>
+{% endblock %}
